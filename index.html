@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Elias Lallouet — Développeur Full-Stack &amp; Data/IA</title>
-<meta name="description" content="Elias Lallouet, développeur full-stack et data/IA fraîchement diplômé (Bachelier Informatique, mention). Simulation scientifique, machine learning, applications web — projets, expériences et contact.">
+<meta name="description" content="Elias Lallouet, développeur full-stack et data/IA, diplômé du Bachelier en Informatique avec mention. Créateur de RoundZero (prédictions MMA par machine learning). Disponible en CDI et en freelance.">
 <meta name="author" content="Elias Lallouet">
+<link rel="canonical" href="https://kalmossa.github.io/">
 
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kalmossa.github.io/">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Elias Lallouet — Développeur Full-Stack & Data/IA">
-<meta property="og:description" content="Portfolio : simulation scientifique, machine learning, applications web. Diplômé Bachelier Informatique (mention).">
-<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta property="og:description" content="Créateur de RoundZero, solveur éléments finis, applications web. Diplômé Bachelier Informatique (mention). Disponible CDI & freelance.">
+<meta property="og:image" content="https://kalmossa.github.io/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kalmossa.github.io/assets/img/og-cover.jpg">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2334d399%22>&#9635;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,13 +49,15 @@
         <h1>Elias Lallouet — <span class="accent">Full-Stack &amp; Data/IA</span></h1>
         <p class="hero-role">Bachelier en Informatique de Gestion / Développement d'Applications · Mention · 2026</p>
         <p class="lede">
-          Je conçois des applications complètes, du calcul scientifique jusqu'à l'interface —
-          moteur de simulation par éléments finis, modèles de machine learning, plateformes web.
+          Je conçois des applications complètes, de la donnée jusqu'à l'interface. J'ai créé seul
+          <strong style="color:var(--text)">RoundZero</strong>, une plateforme de prédiction de combats
+          de MMA par machine learning, en production avec comptes, abonnements et paiements.
           Rigoureux, testé, documenté.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">Voir mes projets</a>
           <a class="btn btn-outline" href="assets/cv-elias-lallouet.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/elias-lallouet-7759a12b1/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn btn-outline" href="https://github.com/kalmossa" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
         <div class="hero-meta">
@@ -78,10 +86,11 @@
           développement logiciel.
         </p>
         <p>
-          Ce qui m'intéresse : prendre un problème concret — un calcul physique, une base de données,
-          une interface — et le pousser jusqu'à un résultat qui tient, testé et documenté. Mon projet
-          phare, <a href="#thermal-fem" style="color:var(--accent);text-decoration:none;">thermal-fem-visualizer</a>,
-          est un solveur éléments finis complet avec 144 tests automatisés et une API en production.
+          Ce qui m'intéresse : prendre un problème concret — une prédiction, un calcul physique, une
+          base de données — et le pousser jusqu'à un produit qui tient. Mon projet principal,
+          <a href="#roundzero" style="color:var(--accent);text-decoration:none;">RoundZero</a>, je l'ai
+          conçu et mis en ligne seul de bout en bout : plateforme de données, moteur de classement,
+          gradient boosting écrit de zéro en NumPy, API, front-end, paiements et déploiement.
         </p>
         <p>
           Stage récent chez <strong>Elavi</strong> (Bruxelles) sur la conception d'agents IA et la
@@ -100,12 +109,12 @@
       </div>
       <div>
         <div class="stat-card">
-          <div class="num">144</div>
-          <div class="label">tests automatisés sur mon projet principal (solveur EF + API)</div>
+          <div class="num">315 526</div>
+          <div class="label">combats en base sur RoundZero, 94 000+ combattants, 8 langues</div>
         </div>
         <div class="stat-card">
-          <div class="num">3+</div>
-          <div class="label">stacks maîtrisées en production : Python/Flask, Vue.js/Node, Java</div>
+          <div class="num">~1 300</div>
+          <div class="label">tests automatisés sur RoundZero (+ 144 sur le solveur éléments finis)</div>
         </div>
         <div class="stat-card">
           <div class="num">2026</div>
@@ -134,28 +143,29 @@
       <div class="skill-card">
         <h3>Web &amp; Backend</h3>
         <div class="tag-row">
-          <span class="tag">Flask</span><span class="tag">Vue.js</span><span class="tag">Node.js</span>
-          <span class="tag">API REST</span>
+          <span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">Vue.js</span>
+          <span class="tag">Node.js</span><span class="tag">API REST</span><span class="tag">Stripe</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Data &amp; IA</h3>
         <div class="tag-row">
           <span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span>
-          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">LLM</span>
+          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">LightGBM</span>
+          <span class="tag">Jupyter</span><span class="tag">LLM</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Bases de données</h3>
         <div class="tag-row">
-          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">SQL</span>
-          <span class="tag">NoSQL</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">MongoDB</span>
+          <span class="tag">SQL</span><span class="tag">NoSQL</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Outils &amp; Infra</h3>
         <div class="tag-row">
-          <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">VMware</span>
+          <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Render</span><span class="tag">VMware</span>
           <span class="tag">VirtualBox</span><span class="tag">NetBeans</span><span class="tag">Figma</span>
         </div>
       </div>
@@ -178,9 +188,36 @@
       <p>Pas de maquette : chaque projet tourne réellement, avec du code source public.</p>
     </div>
 
+    <article class="project-card featured" id="roundzero">
+      <div class="project-head">
+        <h3>RoundZero <span class="project-badge">Produit en ligne</span></h3>
+      </div>
+      <p class="desc">
+        Prédiction de n'importe quel combat de MMA professionnel, de l'UFC aux circuits régionaux :
+        probabilité de victoire, méthode et round les plus probables, facteurs clés. Conçu, développé
+        et mis en ligne seul — pipeline de données, Elo « vivant », gradient boosting écrit de zéro
+        en NumPy (confronté à LightGBM sur 66 271 combats réels), probabilités calibrées, API Flask,
+        front-end en 8 langues, comptes, abonnements Stripe et analyses rédigées par LLM.
+      </p>
+      <div class="metric-row">
+        <div class="metric"><b>315 526</b>combats en base</div>
+        <div class="metric"><b>94 000+</b>combattants</div>
+        <div class="metric"><b>~1 300</b>tests automatisés</div>
+        <div class="metric"><b>8</b>langues</div>
+      </div>
+      <div class="project-links">
+        <a href="https://roundzerofight.com" target="_blank" rel="noopener">▶ roundzerofight.com</a>
+        <a href="https://github.com/kalmossa/roundzero" target="_blank" rel="noopener">Vitrine technique &amp; notebook ↗</a>
+      </div>
+      <div class="project-links" style="margin-top:10px;">
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Flask</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">Stripe</span>
+      </div>
+    </article>
+
     <article class="project-card featured" id="thermal-fem">
       <div class="project-head">
-        <h3>thermal-fem-visualizer <span class="project-badge">Projet phare</span></h3>
+        <h3>thermal-fem-visualizer <span class="project-badge">Démo en ligne</span></h3>
       </div>
       <p class="desc">
         Simulateur thermo-mécanique par éléments finis pour ballast et dalles ferroviaires, dans le
@@ -196,17 +233,6 @@
       <div class="project-links">
         <a href="https://thermal-fem-visualizer.onrender.com" target="_blank" rel="noopener">▶ Démo en ligne</a>
         <a href="https://github.com/kalmossa/thermal-fem-visualizer" target="_blank" rel="noopener">Code source ↗</a>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-head"><h3>mm.ai</h3></div>
-      <p class="desc">
-        Prédiction de combats de MMA par machine learning. Collecte et nettoyage de données de combat,
-        analyse exploratoire, entraînement et comparaison de modèles prédictifs.
-      </p>
-      <div class="project-links">
-        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span>
       </div>
     </article>
 
@@ -247,9 +273,9 @@
         <div class="name">tennis_match</div>
         <div class="desc">Application PHP de gestion de matchs de tennis</div>
       </a>
-      <a class="other-project" href="https://github.com/kalmossa/TD_sgbd_1" target="_blank" rel="noopener">
-        <div class="name">TD_sgbd_1</div>
-        <div class="desc">Travaux dirigés — systèmes de gestion de bases de données</div>
+      <a class="other-project" href="https://github.com/kalmossa/Round-Zero-mm.ai-v0.3-public-" target="_blank" rel="noopener">
+        <div class="name">mm.ai v0.3</div>
+        <div class="desc">Première version publique de RoundZero (ex-mm.ai)</div>
       </a>
       <a class="other-project" href="https://github.com/kalmossa?tab=repositories" target="_blank" rel="noopener">
         <div class="name">+ tous mes dépôts ↗</div>
@@ -360,6 +386,7 @@
       <p>Poste, mission freelance ou simple question technique — je réponds rapidement.</p>
       <div class="contact-actions">
         <a class="btn btn-primary" href="mailto:eliaslallouet59@gmail.com">✉ eliaslallouet59@gmail.com</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/elias-lallouet-7759a12b1/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-outline" href="https://github.com/kalmossa" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn btn-outline" href="assets/cv-elias-lallouet.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
       </div>
