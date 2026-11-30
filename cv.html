@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Elias Lallouet, Développeur Full-Stack &amp; Data/IA</title>
+<meta name="description" content="CV d'Elias Lallouet : développeur full-stack et data/IA, Bachelier en Informatique (Bac+3) avec mention, créateur de RoundZero. Disponible en CDI et en freelance.">
+<link rel="canonical" href="https://kalmossa.github.io/cv.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111827;
+    --ink-dim: #4b5563;
+    --ink-faint: #6b7280;
+    --line: #e5e7eb;
+    --accent: #0f9b6c;
+    --band: #0b0f17;
+    --side: #f4f6f8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #0b0f17;
+    font-family: "Inter", "Segoe UI", -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .toolbar {
+    max-width: 210mm;
+    margin: 24px auto 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .toolbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .toolbar .back { color: #e6ebf3; border: 1px solid #253147; }
+  .toolbar .dl { background: #34d399; color: #06251a; }
+
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 40px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    font-size: 9.1pt;
+    line-height: 1.42;
+  }
+
+  /* ---------- Header band ---------- */
+
+  header {
+    background: var(--band);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 7mm;
+    padding: 6.5mm 11mm;
+  }
+
+  header img {
+    width: 27mm;
+    height: 27mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.9mm solid #34d399;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 23pt;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  header .title {
+    color: #34d399;
+    font-weight: 600;
+    font-size: 11.5pt;
+    margin-top: 1mm;
+  }
+
+  header .sub {
+    color: #cbd5e1;
+    font-size: 9pt;
+    margin-top: 1.5mm;
+  }
+
+  header .contacts {
+    margin-top: 3mm;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2mm 5mm;
+    font-size: 8.6pt;
+    color: #e2e8f0;
+  }
+
+  /* ---------- Body ---------- */
+
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 57mm;
+    flex: 1;
+  }
+
+  main { padding: 7mm 8mm 6mm 11mm; }
+
+  aside {
+    background: var(--side);
+    padding: 7mm 8mm 6mm 7mm;
+  }
+
+  h2 {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    margin: 0 0 2.2mm;
+    padding-bottom: 1.2mm;
+    border-bottom: 0.3mm solid var(--line);
+  }
+
+  section + section { margin-top: 5mm; }
+
+  p { margin: 0; color: var(--ink-dim); }
+
+  .item + .item { margin-top: 2.7mm; }
+
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 3mm;
+  }
+
+  .item-head b { font-size: 9.8pt; }
+  .item-head .when { color: var(--ink-faint); font-size: 8.4pt; white-space: nowrap; }
+  .item .where { color: var(--ink-faint); font-size: 8.6pt; }
+
+  .item ul {
+    margin: 1mm 0 0;
+    padding-left: 4.2mm;
+    color: var(--ink-dim);
+  }
+
+  .item ul li + li { margin-top: 0.5mm; }
+
+  .stack { font-size: 8.4pt; color: var(--accent); font-weight: 600; margin-top: 0.8mm; }
+
+  aside h2 { color: var(--ink); border-bottom-color: #d9dee4; }
+
+  .skill + .skill { margin-top: 2.2mm; }
+  .skill b { display: block; font-size: 8.6pt; }
+  .skill span { color: var(--ink-dim); font-size: 8.6pt; }
+
+  aside ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--ink-dim);
+    font-size: 8.6pt;
+  }
+
+  aside ul li + li { margin-top: 1mm; }
+  aside ul li::before { content: "▸ "; color: var(--accent); }
+
+  /* ---------- Small screens ---------- */
+
+  @media screen and (max-width: 860px) {
+    .sheet { width: auto; min-height: 0; margin: 0 12px 32px; font-size: 14px; }
+    header { flex-direction: column; text-align: center; padding: 28px 20px; }
+    header .contacts { justify-content: center; }
+    .body { grid-template-columns: 1fr; }
+    main, aside { padding: 24px 20px; }
+  }
+
+  /* ---------- Print / PDF ---------- */
+
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; box-shadow: none; height: 297mm; overflow: hidden; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="back" href="./">← Retour au portfolio</a>
+  <a class="dl" href="assets/cv-elias-lallouet.pdf" download="CV-Elias-Lallouet.pdf">⬇ Télécharger en PDF</a>
+</div>
+
+<div class="sheet">
+  <header>
+    <img src="assets/img/avatar.jpg" alt="Photo d'Elias Lallouet">
+    <div>
+      <h1>Elias Lallouet</h1>
+      <div class="title">Développeur Full-Stack &amp; Data / IA</div>
+      <div class="sub">Bachelier en Informatique (Bac+3), mention · Disponible en CDI et en freelance</div>
+      <div class="contacts">
+        <a href="mailto:eliaslallouet59@gmail.com">✉ eliaslallouet59@gmail.com</a>
+        <a href="tel:+33602480221">☎ 06 02 48 02 21</a>
+        <span>📍 Wattrelos (59), métropole lilloise</span>
+        <span>🚗 Permis B, véhiculé</span>
+        <a href="https://kalmossa.github.io">🌐 kalmossa.github.io</a>
+        <a href="https://github.com/kalmossa">⌨ github.com/kalmossa</a>
+        <a href="https://www.linkedin.com/in/elias-lallouet-7759a12b1/">in LinkedIn : Elias Lallouet</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <main>
+      <section>
+        <h2>Profil</h2>
+        <p>
+          Diplômé d'un Bachelier en Informatique (Bac+3) avec mention, je conçois des applications
+          complètes, des données jusqu'à l'interface. J'ai créé seul RoundZero, un service de prédiction
+          de combats de MMA par machine learning, en ligne avec comptes et paiements. Je recherche un CDI
+          ou des missions freelance en développement web, data ou IA.
+        </p>
+      </section>
+
+      <section>
+        <h2>Projets</h2>
+        <div class="item">
+          <div class="item-head"><b>RoundZero</b><span class="when">roundzerofight.com</span></div>
+          <ul>
+            <li>Prédit vainqueur, méthode et round des combats de MMA. Conçu et lancé seul.</li>
+            <li>315&nbsp;000+ combats collectés, classement Elo, gradient boosting écrit en NumPy.</li>
+            <li>API Flask, site en 8 langues, abonnements Stripe, analyses par LLM, ~1&nbsp;300 tests.</li>
+          </ul>
+          <div class="stack">Python · NumPy · Flask · PostgreSQL / Supabase · Stripe</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><b>thermal-fem-visualizer</b><span class="when">github.com/kalmossa</span></div>
+          <ul>
+            <li>Simulation par éléments finis de voies ferrées, directement dans le navigateur.</li>
+            <li>Solveur Python, API Flask, interface bilingue, 144 tests, intégration continue.</li>
+          </ul>
+          <div class="stack">Python · NumPy · Flask · JavaScript · Docker</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><b>Netflix-4000</b><span class="when">Projet d'équipe</span></div>
+          <ul>
+            <li>Plateforme de streaming full-stack en équipe, puis optimisation de l'architecture.</li>
+          </ul>
+          <div class="stack">Vue.js · MongoDB · API REST</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Expériences</h2>
+        <div class="item">
+          <div class="item-head"><b>Stage — Elavi</b><span class="when">05/2026 – 06/2026</span></div>
+          <div class="where">Bruxelles</div>
+          <ul>
+            <li>Conception d'agents IA et travail avec des modèles de langage (LLM).</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-head"><b>Stagiaire informatique — Sigma Optical</b><span class="when">06/2024 – 07/2024</span></div>
+          <div class="where">Mons</div>
+          <ul>
+            <li>Déploiement de postes, résolution d'incidents, maintenance du parc et support.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-head"><b>Agent événementiel polyvalent — Mogador</b><span class="when">04/2021 – 04/2025</span></div>
+          <div class="where">Roubaix · extras le week-end, mariages et événements privés</div>
+          <ul>
+            <li>Service, coordination avec l'équipe de cuisine, travail rapide sous pression.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Formation</h2>
+        <div class="item">
+          <div class="item-head"><b>Bachelier en Informatique de Gestion / Dév. d'Applications (Bac+3)</b><span class="when">2024 – 2026</span></div>
+          <div class="where">Mention · développement, bases de données, analyse, réseaux, gestion de projet</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span><b>Formation DWDM, Titre Pro (Bac+2)</b> <span class="where">· 2LV</span></span><span class="when">2023 – 2024</span></div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span><b>Classe préparatoire ECS</b> <span class="where">· Lycée Gaston Berger, Lille</span></span><span class="when">2019 – 2021</span></div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span><b>Bac Scientifique, option Maths</b> <span class="where">· Lycée Émile Zola, Wattrelos</span></span><span class="when">2018 – 2019</span></div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Compétences</h2>
+        <div class="skill"><b>Langages</b><span>Python, JavaScript, HTML/CSS, SQL, Java</span></div>
+        <div class="skill"><b>Web &amp; API</b><span>Flask, FastAPI, Vue.js, Node.js, API REST, Stripe</span></div>
+        <div class="skill"><b>Data &amp; IA</b><span>NumPy, Pandas, scikit-learn, LightGBM, TensorFlow, PyTorch, LLM</span></div>
+        <div class="skill"><b>Bases de données</b><span>PostgreSQL, Supabase, MongoDB</span></div>
+        <div class="skill"><b>Outils</b><span>Git, GitHub, Docker, Render, Figma</span></div>
+        <div class="skill"><b>Méthodes</b><span>Scrum, Kanban, UML, analyse fonctionnelle</span></div>
+      </section>
+
+      <section>
+        <h2>Savoir-être</h2>
+        <ul>
+          <li>Autonomie</li>
+          <li>Esprit d'équipe</li>
+          <li>Curiosité</li>
+          <li>Résolution de problèmes</li>
+          <li>Rigueur et organisation</li>
+          <li>Adaptabilité</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Centres d'intérêt</h2>
+        <ul>
+          <li>MMA, à l'origine de RoundZero</li>
+          <li>Karaté, ceinture marron</li>
+          <li>Flûte traversière : conservatoire, orchestre symphonique de Wattrelos</li>
+          <li>Échecs, sports d'équipe</li>
+          <li>Voyages et géographie</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+</body>
+</html>
