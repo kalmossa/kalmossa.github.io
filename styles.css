@@ -386,6 +386,11 @@ section { padding: 88px 0; border-top: 1px solid var(--border); }
   gap: 8px;
 }
 
+.tag-main {
+  border-color: rgba(52, 211, 153, 0.5) !important;
+  color: var(--accent) !important;
+}
+
 .tag {
   font-size: 12.5px;
   font-family: var(--font-mono);
