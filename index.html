@@ -59,8 +59,7 @@
           codé et mis en ligne seul. C'est une plateforme qui couvre tout le MMA mondial (événements,
           fiches combattants, classements, jeux), mais son cœur, c'est la <strong style="color:var(--text)">prédiction
           du résultat des combats</strong> : un modèle de machine learning que j'ai écrit moi-même, entraîné
-          sur plus de 300 000 combats, qui annonce le vainqueur, la méthode et le round avec des
-          probabilités calibrées, en un quart de seconde. Le tout tourne comme un vrai service, avec des
+          sur plus de 300 000 combats, qui annonce le vainqueur, la méthode et le round. Le tout tourne comme un vrai service, avec des
           comptes utilisateurs, des abonnements et des paiements. C'est là que j'ai appris ce qu'on n'apprend
           pas en cours : faire vivre un projet dans la durée, le tester sérieusement et le faire évoluer
           sans tout casser.
@@ -136,9 +135,11 @@
           <dt>Langage principal</dt>
           <dd>Python (aussi JavaScript et SQL)</dd>
           <dt>Dernière expérience</dt>
-          <dd>Stage IA chez Elavi, Bruxelles</dd>
+          <dd>Stage chez Elavi, Bruxelles</dd>
           <dt>Disponibilité géographique</dt>
           <dd>Agglomération lilloise, Belgique (Bruxelles, Mons, Tournai), télétravail</dd>
+          <dt>Langues</dt>
+          <dd>Français (langue maternelle), anglais B2</dd>
           <dt>Mobilité</dt>
           <dd>Permis B, véhiculé</dd>
         </dl>
@@ -159,11 +160,11 @@
       <div class="skill-card">
         <h3>Langages</h3>
         <div class="tag-row">
-          <span class="tag tag-main">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">Java</span>
+          <span class="tag tag-main">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">Java</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Data &amp; machine learning</h3>
+        <h3>Data &amp; IA</h3>
         <div class="tag-row">
           <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">SciPy</span><span class="tag">scikit-learn</span><span class="tag">LightGBM</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Matplotlib</span><span class="tag">Jupyter</span>
         </div>
@@ -171,37 +172,25 @@
       <div class="skill-card">
         <h3>Back-end</h3>
         <div class="tag-row">
-          <span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">API REST</span><span class="tag">JWT</span><span class="tag">2FA TOTP</span><span class="tag">Stripe</span>
+          <span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">API REST</span><span class="tag">JWT</span><span class="tag">Stripe</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Front-end</h3>
         <div class="tag-row">
-          <span class="tag">JavaScript</span><span class="tag">Vue 3</span><span class="tag">Vue Router</span><span class="tag">Pinia</span><span class="tag">Vite</span><span class="tag">Chart.js</span>
+          <span class="tag">Vue.js</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Chart.js</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Bases de données</h3>
         <div class="tag-row">
-          <span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">Row-level security</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">MongoDB</span><span class="tag">SQLAlchemy</span>
         </div>
       </div>
       <div class="skill-card">
-        <h3>Qualité &amp; DevOps</h3>
+        <h3>Outils</h3>
         <div class="tag-row">
-          <span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Gunicorn</span><span class="tag">Render</span><span class="tag">Git</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h3>IA générative</h3>
-        <div class="tag-row">
-          <span class="tag">Agents IA</span><span class="tag">API Gemini</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h3>Conception &amp; méthodes</h3>
-        <div class="tag-row">
-          <span class="tag">UML</span><span class="tag">Analyse fonctionnelle</span><span class="tag">Scrum</span><span class="tag">Kanban</span>
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">Render</span>
         </div>
       </div>
     </div>
@@ -223,22 +212,19 @@
       <p class="desc">
         <strong style="color:var(--text)">Le cœur : prédire le résultat d'un combat.</strong> Pour n'importe
         quel combat de MMA professionnel, RoundZero annonce le vainqueur, la méthode et le round les plus
-        probables. Derrière : un Elo « vivant » rejoué sur 315 526 combats, un modèle métier, des couches de
-        gradient boosting écrites de zéro en NumPy (aussi précises que LightGBM sur 66 271 combats réels),
-        des probabilités calibrées et une validation walk-forward avec intervalles de confiance. En
-        production, les arbres sont évalués en Python pur par l'API Flask : une prédiction est passée de
-        20 s à 0,25 s grâce à une table précalculée et un cache partagé.
+        probables. Le modèle, un système de classement Elo et du gradient boosting que j'ai développés de
+        zéro en Python et NumPy, est entraîné sur plus de 300 000 combats.
       </p>
       <p class="desc">
         Autour, une plateforme qui couvre tout le MMA mondial, conçue et mise en ligne seul : événements
-        de 140+ organisations, fiches combattants (palmarès, historique de classement, profil technique),
-        classements, comparateur, jeux communautaires, site en 8 langues, comptes avec 2FA, abonnements
-        Stripe et analyses rédigées via l'API Gemini.
+        de plus de 140 organisations, fiches combattants, classements, comparateur, jeux, site en 8 langues,
+        comptes utilisateurs, abonnements Stripe et analyses de combats générées par IA. Back-end Flask et
+        PostgreSQL, déployé sur Render.
       </p>
       <div class="metric-row">
         <div class="metric"><b>315 526</b>combats en base</div>
         <div class="metric"><b>94 000+</b>combattants</div>
-        <div class="metric"><b>0,25 s</b>par prédiction</div>
+        <div class="metric"><b>140+</b>organisations</div>
         <div class="metric"><b>8</b>langues</div>
       </div>
       <div class="project-links">
@@ -257,12 +243,10 @@
         <h3>thermal-fem-visualizer <span class="project-badge">Démo en ligne</span></h3>
       </div>
       <p class="desc">
-        Simulation thermo-mécanique de voies ferrées (ballast, béton, couches de fondation). Solveur
-        éléments finis écrit en Python : éléments Q4, quadrature de Gauss, Newton-Raphson incrémental,
-        plasticité de type cap, assemblage vectorisé (NumPy, matrices creuses SciPy) qui fait passer un
-        calcul de 4 s à 0,7 s. Exposé par une API REST Flask (validation, limitation de débit, cache,
-        en-têtes de sécurité) et piloté par une interface JavaScript / Chart.js bilingue, testé par 144
-        tests pytest en intégration continue et livré en image Docker.
+        Simulation thermo-mécanique de voies ferrées : un solveur par éléments finis écrit en Python
+        (NumPy, SciPy) calcule comment le ballast et le béton se déforment sous la charge d'un train et
+        sous l'effet de la chaleur. Il est exposé par une API REST Flask, piloté par une interface web
+        JavaScript, couvert par des tests automatisés (pytest, GitHub Actions) et livré dans un conteneur Docker.
       </p>
       <div class="metric-row">
         <div class="metric"><b>144</b>tests automatisés</div>
@@ -279,15 +263,15 @@
     <article class="project-card">
       <div class="project-head"><h3>Netflix-4000</h3></div>
       <p class="desc">
-        Plateforme de streaming développée en équipe de quatre : front Vue 3 (Vue Router, Pinia, Vite),
-        API REST Node.js / Express, base MongoDB (Mongoose), authentification JWT et bcrypt. Après la
-        phase en équipe, j'ai repris l'architecture et ajouté des fonctionnalités.
+        Plateforme de streaming développée en équipe de quatre : front Vue.js, API REST Node.js /
+        Express, base MongoDB, authentification JWT. Après la phase en équipe, j'ai repris
+        l'architecture et ajouté des fonctionnalités.
       </p>
       <div class="project-links">
         <a href="https://github.com/quentinperis/netflix4000" target="_blank" rel="noopener">Code source ↗</a>
       </div>
       <div class="project-links" style="margin-top:4px;">
-        <span class="tag">Vue 3</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JWT</span>
+        <span class="tag">Vue.js</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JWT</span>
       </div>
     </article>
 

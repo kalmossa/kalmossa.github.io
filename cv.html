@@ -171,23 +171,22 @@
       <h2>Profil</h2>
       <p>
         Développeur full-stack orienté Python, data et IA, diplômé d'un Bachelier en Informatique (Bac+3) avec
-        mention. J'ai conçu et mis en production seul RoundZero, une plateforme MMA dont le cœur est un moteur de
-        prédiction de combats : Elo rejoué sur 315 000 combats, gradient boosting codé de zéro en NumPy,
-        probabilités calibrées, servies par une API Flask en 0,25 s. Je vise un poste de software engineer,
-        développeur full-stack ou développeur Python.
+        mention. J'ai conçu, développé et mis en ligne seul RoundZero, une plateforme MMA dont le cœur est un
+        modèle de machine learning qui prédit le résultat des combats. Je recherche un poste de software engineer,
+        de développeur full-stack ou de développeur Python.
       </p>
     </section>
 
     <section>
       <h2>Compétences techniques</h2>
       <div class="skills">
-        <b>Langages</b><span>Python, JavaScript, SQL, HTML/CSS, Java</span>
-        <b>Back-end</b><span>Flask, FastAPI, Node.js / Express, API REST, authentification (JWT, sessions, 2FA TOTP), Stripe</span>
-        <b>Front-end</b><span>JavaScript, Vue 3 (Vue Router, Pinia, Vite), Chart.js, internationalisation</span>
-        <b>Data &amp; ML</b><span>NumPy, Pandas, SciPy, scikit-learn, LightGBM, TensorFlow, PyTorch, Matplotlib, Jupyter</span>
-        <b>IA générative</b><span>Conception d'agents IA, intégration d'API de modèles de langage (Gemini)</span>
-        <b>Bases de données</b><span>PostgreSQL (migrations, index, row-level security), Supabase, MongoDB (Mongoose)</span>
-        <b>Qualité &amp; DevOps</b><span>pytest, GitHub Actions (CI), Docker, Gunicorn, Render (déploiement continu), Git / GitHub</span>
+        <b>Langages</b><span>Python, JavaScript, TypeScript, SQL, HTML/CSS, Java</span>
+        <b>Back-end</b><span>Flask, FastAPI, Node.js, Express, API REST, JWT, Stripe</span>
+        <b>Front-end</b><span>Vue.js, JavaScript, TypeScript, Vite, Chart.js</span>
+        <b>Data &amp; IA</b><span>NumPy, Pandas, SciPy, scikit-learn, LightGBM, TensorFlow, PyTorch, Matplotlib, Jupyter</span>
+        <b>Bases de données</b><span>PostgreSQL, Supabase, MongoDB, SQLAlchemy</span>
+        <b>Outils</b><span>Git, GitHub, Docker, Linux, pytest, GitHub Actions, Render</span>
+        <b>Méthodes</b><span>Scrum, Kanban, UML</span>
       </div>
     </section>
 
@@ -195,18 +194,15 @@
       <h2>Projets</h2>
       <div class="entry">
         <div class="head">
-          <div class="what"><b>RoundZero</b> <span>· plateforme de prédiction et de suivi du MMA mondial · roundzerofight.com</span></div>
+          <div class="what"><b>RoundZero</b> <span>· plateforme MMA et prédiction de combats · roundzerofight.com</span></div>
           <div class="when">Projet personnel</div>
         </div>
         <ul>
-          <li><b>Moteur de prédiction</b> (vainqueur, méthode, round) : Elo « vivant » rejoué sur 315 526 combats, modèle métier,
-            couches de gradient boosting écrites de zéro en NumPy et aussi précises que LightGBM sur 66 271 combats,
-            calibration des probabilités, validation walk-forward avec intervalles de confiance bootstrap.</li>
-          <li><b>Mise en production</b> : arbres exportés en JSON et évalués en Python pur par l'API Flask, sans dépendance ML ;
-            prédiction ramenée de 20 s à 0,25 s grâce à une table précalculée et un cache partagé (13 combats en 0,6 s au lieu de 36 s).</li>
-          <li><b>Plateforme complète</b> : événements de 140+ organisations, fiches de 94 000+ combattants, classements, jeux, site
-            en 8 langues ; PostgreSQL / Supabase (55 migrations, row-level security), comptes avec 2FA, abonnements Stripe
-            par webhooks signés, analyses rédigées via l'API Gemini, déploiement continu sur Render.</li>
+          <li>Modèle de prédiction du résultat des combats (vainqueur, méthode, round) : système de classement Elo et
+            gradient boosting développés de zéro en Python et NumPy, entraînés sur plus de 300 000 combats.</li>
+          <li>Plateforme conçue et mise en ligne seul : événements, 94 000 fiches de combattants, classements, jeux, 8 langues.</li>
+          <li>Back-end Flask et PostgreSQL, comptes utilisateurs, abonnements Stripe, analyses générées par IA,
+            déploiement sur Render.</li>
         </ul>
       </div>
       <div class="entry">
@@ -215,10 +211,9 @@
           <div class="when">Projet personnel</div>
         </div>
         <ul>
-          <li><b>Solveur éléments finis</b> en Python : éléments Q4, quadrature de Gauss, Newton-Raphson incrémental, plasticité
-            de type cap ; assemblage vectorisé (NumPy, matrices creuses SciPy) qui fait passer un calcul de 4 s à 0,7 s.</li>
-          <li><b>Application</b> : API REST Flask (validation, limitation de débit, cache, en-têtes de sécurité), interface
-            JavaScript / Chart.js bilingue, 144 tests pytest en CI GitHub Actions (Python 3.11 à 3.13), image Docker sous Gunicorn.</li>
+          <li>Solveur par éléments finis écrit en Python (NumPy, SciPy) qui calcule les déformations du ballast et du béton
+            sous la charge d'un train et la chaleur.</li>
+          <li>API REST Flask, interface web JavaScript, tests automatisés avec pytest et GitHub Actions, conteneur Docker.</li>
         </ul>
       </div>
       <div class="entry">
@@ -227,8 +222,8 @@
           <div class="when">Projet de formation</div>
         </div>
         <ul>
-          <li>Front Vue 3 (Vue Router, Pinia, Vite), API REST Node.js / Express, MongoDB (Mongoose), authentification JWT et
-            bcrypt ; reprise personnelle de l'architecture et des fonctionnalités après la phase en équipe.</li>
+          <li>Front Vue.js, API REST Node.js / Express, base MongoDB, authentification JWT ; reprise de l'architecture
+            et ajout de fonctionnalités après la phase en équipe.</li>
         </ul>
       </div>
     </section>
@@ -237,14 +232,14 @@
       <h2>Expériences</h2>
       <div class="entry">
         <div class="head">
-          <div class="what"><b>Stagiaire en intelligence artificielle</b> <span>· Elavi, Bruxelles</span></div>
+          <div class="what"><b>Stage</b> <span>· Elavi, Bruxelles</span></div>
           <div class="when">05/2026 – 06/2026</div>
         </div>
-        <p>Conception d'agents IA et intégration de modèles de langage dans les projets de l'équipe technique.</p>
+        <p>Conception d'agents IA, travail avec des modèles de langage, collaboration au sein de l'équipe technique.</p>
       </div>
       <div class="entry">
         <div class="head">
-          <div class="what"><b>Stagiaire informatique</b> <span>· Sigma Optical, Mons</span></div>
+          <div class="what"><b>Stage informatique</b> <span>· Sigma Optical, Mons</span></div>
           <div class="when">06/2024 – 07/2024</div>
         </div>
         <p>Déploiement et configuration de postes, résolution d'incidents, maintenance du parc, support aux utilisateurs.</p>
@@ -265,7 +260,6 @@
           <div class="what"><b>Bachelier en Informatique de Gestion, Développement d'Applications (Bac+3)</b> <span>· mention</span></div>
           <div class="when">2024 – 2026</div>
         </div>
-        <p>Projet de fin d'études : MM.AI, première version de RoundZero · bases de données, UML, réseaux, Scrum, Kanban.</p>
       </div>
       <div class="entry">
         <div class="head">
@@ -294,7 +288,12 @@
     </section>
 
     <section>
-      <h2>En plus</h2>
+      <h2>Langues</h2>
+      <p class="inline"><b>Français :</b> langue maternelle · <b>Anglais :</b> B2</p>
+    </section>
+
+    <section>
+      <h2>Savoir-être et centres d'intérêt</h2>
       <p class="inline"><b>Savoir-être :</b> autonomie, esprit d'équipe, curiosité, rigueur, résolution de problèmes, adaptabilité.</p>
       <p class="inline"><b>Centres d'intérêt :</b> MMA, karaté (ceinture marron), flûte traversière en orchestre symphonique, échecs, voyages.</p>
     </section>
