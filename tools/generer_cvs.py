@@ -179,7 +179,11 @@ def main():
     for old in os.listdir(OUT):
         if old.startswith('CV-Elias-Lallouet') and old.endswith('.pdf'):
             os.remove(os.path.join(OUT, old))
-    jobs = [{'file': None, 'html': master}] + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS]
+    linkedin = master.replace('<b>Agent événementiel polyvalent</b> <span>· Mogador, Roubaix</span>',
+                              '<b>Agent événementiel polyvalent</b> <span>· Roubaix</span>')
+    assert linkedin != master
+    jobs = ([{'file': None, 'html': master}, {'file': 'LinkedIn', 'html': linkedin}]
+            + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS])
     tmp = os.path.join(ROOT, '_cv-variante.html')
     profile = os.path.join(os.environ.get('TEMP', ROOT), 'cv-edge-profile')
     ok = True
