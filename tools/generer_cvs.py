@@ -180,7 +180,7 @@ def main():
         if old.startswith('CV-Elias-Lallouet') and old.endswith('.pdf'):
             os.remove(os.path.join(OUT, old))
     linkedin = master.replace('<b>Agent événementiel polyvalent</b> <span>· Mogador, Roubaix</span>',
-                              '<b>Agent événementiel polyvalent</b> <span>· Roubaix</span>')
+                              '<b>Agent événementiel polyvalent</b> <span>· Lille</span>')
     assert linkedin != master
     jobs = ([{'file': None, 'html': master}, {'file': 'LinkedIn', 'html': linkedin}]
             + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS])
