@@ -65,8 +65,9 @@
   }
 
   header {
-    background: var(--band);
-    color: #fff;
+    background: #fff;
+    color: var(--ink);
+    border-bottom: 0.9mm solid #34d399;
     display: flex;
     align-items: center;
     gap: 6mm;
@@ -78,16 +79,16 @@
     height: 22mm;
     border-radius: 50%;
     object-fit: cover;
-    border: 0.8mm solid #34d399;
+    border: 0.6mm solid #34d399;
     flex-shrink: 0;
   }
 
   header h1 { margin: 0; font-size: 21pt; letter-spacing: -0.02em; line-height: 1.1; }
-  header .title { color: #34d399; font-weight: 600; font-size: 11pt; margin-top: 0.8mm; }
-  header .line { color: #e2e8f0; font-size: 8.5pt; margin-top: 1.6mm; }
-  header .line + .line { margin-top: 0.6mm; color: #cbd5e1; }
+  header .title { color: var(--accent); font-weight: 600; font-size: 11pt; margin-top: 0.8mm; }
+  header .line { color: var(--ink-dim); font-size: 8.5pt; margin-top: 1.6mm; }
+  header .line + .line { margin-top: 0.6mm; }
 
-  main { padding: 3.5mm 11mm 0; }
+  main { padding: 3mm 11mm 0; }
 
   h2 {
     font-size: 9.6pt;
@@ -155,7 +156,7 @@
     <img src="assets/img/avatar.jpg" alt="Photo d'Elias Lallouet">
     <div>
       <h1>Elias Lallouet</h1>
-      <div class="title">Développeur Full-Stack · Python · Data &amp; IA</div>
+      <div class="title"><!--TITLE-->Développeur Full-Stack · Python · Data &amp; IA<!--/TITLE--></div>
       <div class="line">
         <a href="mailto:eliaslallouet59@gmail.com">eliaslallouet59@gmail.com</a> ·
         <a href="tel:+33602480221">+33 6 02 48 02 21</a> ·
@@ -169,29 +170,29 @@
   <main>
     <section>
       <h2>Profil</h2>
-      <p>
+      <p><!--PROFIL-->
         Développeur full-stack orienté Python, data et IA, diplômé d'un Bachelier en Informatique (Bac+3) avec
         mention. J'ai conçu, développé et mis en ligne RoundZero, une plateforme MMA dont le cœur est un
         modèle de machine learning qui prédit le résultat des combats. Je recherche un poste de software engineer,
         de développeur full-stack ou de développeur Python.
-      </p>
+      <!--/PROFIL--></p>
     </section>
 
     <section>
       <h2>Compétences techniques</h2>
-      <div class="skills">
+      <div class="skills"><!--SKILLS-->
         <b>Langages</b><span>Python, JavaScript, TypeScript, SQL, HTML/CSS, Java</span>
         <b>Back-end</b><span>Flask, FastAPI, Node.js, Express, API REST, JWT</span>
-        <b>Front-end</b><span>Vue.js, JavaScript, TypeScript, Vite, Chart.js</span>
+        <b>Front-end</b><span>Vue.js, Vite, Chart.js</span>
         <b>Data &amp; IA</b><span>NumPy, Pandas, SciPy, scikit-learn, LightGBM, TensorFlow, PyTorch, Matplotlib, Jupyter</span>
         <b>Bases de données</b><span>PostgreSQL, Supabase, MongoDB, SQLAlchemy</span>
-        <b>Outils</b><span>Git, GitHub, Docker, Linux, AWS, pytest, GitHub Actions, Render</span>
-      </div>
+        <b>DevOps &amp; Outils</b><span>Git, GitHub, GitHub Actions, Docker, AWS, Render, Linux, pytest</span>
+      <!--/SKILLS--></div>
     </section>
 
     <section>
       <h2>Projets</h2>
-      <div class="entry">
+      <!--P:roundzero--><div class="entry">
         <div class="head">
           <div class="what"><b>RoundZero</b> <span>· plateforme MMA et prédiction de combats · roundzerofight.com</span></div>
           <div class="when">Projet personnel</div>
@@ -201,17 +202,17 @@
           classement Elo et du gradient boosting développés de zéro en Python et NumPy, entraînés sur plus de 300 000 combats.
           Front-end JavaScript, back-end Flask et PostgreSQL, comptes utilisateurs, abonnements Stripe, site traduit en
           8 langues, déploiement sur Render.</p>
-      </div>
-      <div class="entry">
+      </div><!--/P:roundzero-->
+      <!--P:thermal--><div class="entry">
         <div class="head">
           <div class="what"><b>thermal-fem-visualizer</b> <span>· simulation thermo-mécanique de voies ferrées · github.com/kalmossa</span></div>
-          <div class="when">Projet personnel</div>
+          <div class="when">Projet perso &amp; formation</div>
         </div>
         <p>Solveur par éléments finis écrit en Python (NumPy, SciPy) qui calcule les déformations du ballast et du béton
           sous la charge d'un train et sous l'effet de la chaleur, pour comparer huit matériaux de voie ferrée. Exposé par une API REST Flask avec une interface web
           JavaScript, testé avec pytest et GitHub Actions, livré dans un conteneur Docker et déployé en ligne.</p>
-      </div>
-      <div class="entry">
+      </div><!--/P:thermal-->
+      <!--P:netflix--><div class="entry">
         <div class="head">
           <div class="what"><b>Netflix-4000</b> <span>· plateforme de streaming, équipe de 4 développeurs</span></div>
           <div class="when">Projet de formation</div>
@@ -219,7 +220,7 @@
         <p>Plateforme de streaming : catalogue de films, comptes utilisateurs et authentification JWT, front Vue.js, API
           REST Node.js / Express et base MongoDB. Après la phase en équipe, j'ai repensé l'architecture et développé de
           nouvelles fonctionnalités.</p>
-      </div>
+      </div><!--/P:netflix-->
     </section>
 
     <section>
@@ -252,13 +253,14 @@
       <h2>Formation</h2>
       <div class="entry">
         <div class="head">
-          <div class="what"><b>Bachelier en Informatique de Gestion, Développement d'Applications (Bac+3)</b> <span>· mention</span></div>
+          <div class="what"><b>Bachelier en Informatique de Gestion, Développement d'Applications</b></div>
           <div class="when">2024 – 2026</div>
         </div>
+        <p>Diplôme belge de niveau Bac+3 (180 crédits ECTS), obtenu en deux ans, avec mention.</p>
       </div>
       <div class="entry">
         <div class="head">
-          <div class="what"><b>Formation DWDM, Titre Pro (Bac+2)</b> <span>· 2LV</span></div>
+          <div class="what"><b>Titre professionnel Développeur Web et Web Mobile (DWWM)</b> <span>· niveau Bac+2 · 2LV</span></div>
           <div class="when">2023 – 2024</div>
         </div>
       </div>
