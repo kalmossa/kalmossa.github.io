@@ -19,13 +19,13 @@ BDD = 'PostgreSQL, Supabase, MongoDB, SQLAlchemy'
 
 VARIANTS = [
     {
-        'file': 'Developpeur-Python-Backend',
-        'title': 'Développeur Python · Back-end',
-        'profil': """Développeur Python orienté back-end, diplômé d'un Bachelier en Informatique (Bac+3) avec mention.
+        'file': 'Developpeur-Backend',
+        'title': 'Développeur Back-end · Python',
+        'profil': """Développeur back-end, diplômé d'un Bachelier en Informatique (Bac+3) avec mention.
         Je développe des API REST avec Flask et FastAPI, des bases de données PostgreSQL et des services testés avec
         pytest et livrés avec Docker. Sur RoundZero, l'API Flask sert un modèle de prédiction de combats de MMA entraîné
         sur plus de 300 000 combats, avec comptes utilisateurs et abonnements. Je recherche un poste de développeur
-        Python ou de développeur back-end.""",
+        back-end.""",
         'skills': [
             ('Langages', 'Python, SQL, JavaScript, TypeScript, Java'),
             ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
@@ -55,15 +55,40 @@ VARIANTS = [
         'projects': ['roundzero', 'netflix', 'thermal'],
     },
     {
-        'file': 'Software-Engineer-Ingenieur-Etudes-Developpement',
-        'title': 'Software Engineer · Ingénieur études et développement',
-        'profil': """Développeur diplômé d'un Bachelier en Informatique (Bac+3) avec mention, à l'aise sur tout le cycle
-        d'un projet : analyse, conception, développement, tests et mise en production. Je développe principalement en
-        Python, aussi en JavaScript, TypeScript, SQL et Java. J'ai conçu et mis en ligne RoundZero, une plateforme MMA
-        dont le cœur est un modèle qui prédit le résultat des combats. Je recherche un poste de software engineer ou
-        d'ingénieur études et développement.""",
-        'skills': None,
+        'file': 'Software-Engineer',
+        'title': 'Software Engineer · Python',
+        'profil': """Software engineer diplômé d'un Bachelier en Informatique (Bac+3) avec mention. Je conçois des
+        logiciels complets en Python, en soignant l'architecture, les tests automatisés et les performances. Sur RoundZero,
+        j'ai construit un moteur de prédiction de combats de MMA, son API et la plateforme autour ; sur
+        thermal-fem-visualizer, un solveur numérique en Python testé en intégration continue. Je recherche un poste de
+        software engineer.""",
+        'skills': [
+            ('Langages', 'Python, TypeScript, JavaScript, SQL, Java'),
+            ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
+            ('Bases de données', BDD),
+            ('DevOps &amp; Outils', DEVOPS),
+            ('Data &amp; IA', 'NumPy, Pandas, SciPy, scikit-learn, LightGBM'),
+            ('Front-end', 'Vue.js, Vite, HTML/CSS'),
+        ],
         'projects': ['roundzero', 'thermal', 'netflix'],
+    },
+    {
+        'file': 'Ingenieur-Etudes-Developpement',
+        'title': 'Ingénieur études et développement',
+        'profil': """Diplômé d'un Bachelier en Informatique de Gestion (Bac+3) avec mention, je suis à l'aise sur tout le
+        cycle d'un projet : recueil du besoin, analyse fonctionnelle et UML, développement, tests et mise en production, en
+        méthode agile (Scrum, Kanban). Je développe en Python, Java, JavaScript, TypeScript et SQL. J'ai conçu et mis en
+        ligne RoundZero, une plateforme MMA dont le cœur est un modèle qui prédit le résultat des combats. Je recherche un
+        poste d'ingénieur études et développement.""",
+        'skills': [
+            ('Langages', 'Python, Java, JavaScript, TypeScript, SQL, HTML/CSS'),
+            ('Back-end', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
+            ('Front-end', 'Vue.js, Vite, Chart.js'),
+            ('Bases de données', BDD),
+            ('DevOps &amp; Outils', DEVOPS),
+            ('Conception', 'Analyse fonctionnelle, UML, Scrum, Kanban'),
+        ],
+        'projects': ['roundzero', 'netflix', 'thermal'],
     },
     {
         'file': 'Data-Scientist',
@@ -83,13 +108,13 @@ VARIANTS = [
         'projects': ['roundzero', 'thermal', 'netflix'],
     },
     {
-        'file': 'Developpeur-IA',
-        'title': 'Développeur IA · AI Software Engineer',
-        'profil': """Développeur orienté intelligence artificielle, diplômé d'un Bachelier en Informatique (Bac+3) avec
+        'file': 'AI-Engineer',
+        'title': 'AI Engineer · Machine Learning · Python',
+        'profil': """AI engineer junior, diplômé d'un Bachelier en Informatique (Bac+3) avec
         mention. Pendant mon stage chez Elavi, j'ai travaillé sur des agents IA conversationnels qui répondent aux clients.
         Sur RoundZero, j'ai développé un modèle de machine learning qui prédit le résultat des combats de MMA et je l'ai
-        intégré dans une application en production, servi par une API Flask. Je recherche un poste de développeur IA ou
-        d'AI software engineer.""",
+        intégré dans une application en production, servi par une API Flask. Je recherche un poste d'AI engineer ou
+        de machine learning engineer.""",
         'skills': [
             ('Langages', 'Python, JavaScript, TypeScript, SQL, Java'),
             ('IA &amp; machine learning', 'NumPy, Pandas, scikit-learn, LightGBM, TensorFlow, PyTorch, Jupyter'),
@@ -151,13 +176,17 @@ def build(master, v):
 def main():
     os.makedirs(OUT, exist_ok=True)
     master = open(os.path.join(ROOT, 'cv.html'), encoding='utf-8').read()
-    jobs = [{'file': 'General', 'html': master}] + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS]
+    for old in os.listdir(OUT):
+        if old.startswith('CV-Elias-Lallouet') and old.endswith('.pdf'):
+            os.remove(os.path.join(OUT, old))
+    jobs = [{'file': None, 'html': master}] + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS]
     tmp = os.path.join(ROOT, '_cv-variante.html')
     profile = os.path.join(os.environ.get('TEMP', ROOT), 'cv-edge-profile')
     ok = True
     for job in jobs:
         open(tmp, 'w', encoding='utf-8').write(job['html'])
-        pdf = os.path.join(OUT, f'CV-Elias-Lallouet-{job["file"]}.pdf')
+        name = 'CV-Elias-Lallouet' + (f'-{job["file"]}' if job['file'] else '')
+        pdf = os.path.join(OUT, name + '.pdf')
         subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                         '--virtual-time-budget=8000', f'--user-data-dir={profile}',
                         f'--print-to-pdf={pdf}', 'file:///' + tmp.replace('\\', '/')],
