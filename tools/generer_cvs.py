@@ -15,8 +15,8 @@ OUT = os.path.join(os.path.expanduser('~'), 'Downloads', 'CV-Elias-Lallouet')
 BROWSERS = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
             r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe']
 
-DEVOPS = 'Git, GitHub, GitHub Actions, Docker, AWS, Render, Linux, pytest'
-BDD = 'PostgreSQL, Supabase, MongoDB, SQLAlchemy'
+DEVOPS = 'Git, GitHub, GitHub Actions, CI/CD, Docker, AWS, Render, Linux, pytest'
+BDD = 'PostgreSQL, MongoDB, NoSQL, Supabase, SQLAlchemy'
 
 VARIANTS = [
     {
@@ -29,11 +29,11 @@ VARIANTS = [
         back-end.""",
         'skills': [
             ('Langages', 'Python, SQL, JavaScript, TypeScript, Java'),
-            ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
+            ('Back-end &amp; API', 'Flask, FastAPI, Django, Node.js, Express, API REST, Swagger, JWT, POO'),
             ('Bases de données', BDD),
             ('DevOps &amp; Outils', DEVOPS),
             ('Data &amp; IA', 'NumPy, Pandas, SciPy, scikit-learn, LightGBM'),
-            ('Front-end', 'Vue.js, Vite, HTML/CSS'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite, HTML/CSS'),
         ],
         'projects': ['roundzero', 'thermal', 'netflix'],
     },
@@ -47,11 +47,11 @@ VARIANTS = [
         full-stack.""",
         'skills': [
             ('Langages', 'JavaScript, TypeScript, Python, SQL, HTML/CSS, Java'),
-            ('Front-end', 'Vue.js, Vite, Chart.js'),
-            ('Back-end', 'Node.js, Express, Flask, FastAPI, API REST, JWT'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite, Chart.js'),
+            ('Back-end', 'Node.js, Express, Flask, FastAPI, Django, API REST, Swagger, JWT, POO'),
             ('Bases de données', BDD),
             ('DevOps &amp; Outils', DEVOPS),
-            ('Data &amp; IA', 'NumPy, Pandas, scikit-learn, TensorFlow, PyTorch'),
+            ('Data &amp; IA', 'NumPy, Pandas, scikit-learn, TensorFlow, PyTorch, LLM, RAG'),
         ],
         'projects': ['roundzero', 'netflix', 'thermal'],
     },
@@ -65,11 +65,11 @@ VARIANTS = [
         software engineer.""",
         'skills': [
             ('Langages', 'Python, TypeScript, JavaScript, SQL, Java'),
-            ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
+            ('Back-end &amp; API', 'Flask, FastAPI, Django, Node.js, Express, API REST, Swagger, JWT, POO'),
             ('Bases de données', BDD),
-            ('DevOps &amp; Outils', DEVOPS),
-            ('Data &amp; IA', 'NumPy, Pandas, SciPy, scikit-learn, LightGBM'),
-            ('Front-end', 'Vue.js, Vite, HTML/CSS'),
+            ('DevOps &amp; Outils', 'Git, GitHub, GitHub Actions, CI/CD, Docker, AWS, Render, Linux, pytest, Selenium, Playwright'),
+            ('Data &amp; IA', 'NumPy, Pandas, SciPy, scikit-learn, LightGBM, LLM, RAG'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite, HTML/CSS'),
         ],
         'projects': ['roundzero', 'thermal', 'netflix'],
     },
@@ -83,11 +83,11 @@ VARIANTS = [
         poste d'ingénieur études et développement.""",
         'skills': [
             ('Langages', 'Python, Java, JavaScript, TypeScript, SQL, HTML/CSS'),
-            ('Back-end', 'Flask, FastAPI, Node.js, Express, API REST, JWT'),
-            ('Front-end', 'Vue.js, Vite, Chart.js'),
+            ('Back-end', 'Flask, FastAPI, Django, Node.js, Express, API REST, Swagger, JWT, POO'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite, Chart.js'),
             ('Bases de données', BDD),
-            ('DevOps &amp; Outils', DEVOPS),
-            ('Conception', 'Analyse fonctionnelle, UML, Scrum, Kanban'),
+            ('DevOps &amp; Outils', 'Git, GitHub, GitHub Actions, CI/CD, Docker, AWS, Render, Linux, pytest, Selenium'),
+            ('Conception', 'Analyse fonctionnelle, UML, Merise, Scrum, Kanban'),
         ],
         'projects': ['roundzero', 'netflix', 'thermal'],
     },
@@ -99,12 +99,13 @@ VARIANTS = [
         de classement Elo et développé du gradient boosting en NumPy pour prédire le vainqueur, la méthode et le round,
         puis mis le modèle en production derrière une API. Je recherche un poste de data scientist ou de développeur data.""",
         'skills': [
-            ('Data &amp; ML', 'Python, NumPy, Pandas, SciPy, scikit-learn, LightGBM'),
-            ('Deep learning &amp; visualisation', 'TensorFlow, PyTorch, Matplotlib, Chart.js, Jupyter'),
+            ('Data &amp; ML', 'Python, NumPy, Pandas, SciPy, scikit-learn, LightGBM, gradient boosting, feature engineering'),
+            ('Deep learning &amp; IA', 'TensorFlow, PyTorch, LLM, RAG'),
+            ('Visualisation', 'Power BI, Matplotlib, Chart.js, Jupyter'),
             ('Bases de données', 'SQL, ' + BDD),
-            ('Mise en production', 'Flask, FastAPI, API REST, Docker, AWS'),
+            ('Mise en production', 'Flask, FastAPI, API REST, Docker, AWS, CI/CD'),
             ('Outils', 'Git, GitHub, GitHub Actions, Linux, pytest'),
-            ('Autres langages', 'JavaScript, TypeScript, Java'),
+            ('Autres langages', 'JavaScript, TypeScript, Java, POO'),
         ],
         'projects': ['roundzero', 'thermal', 'netflix'],
     },
@@ -118,11 +119,12 @@ VARIANTS = [
         de machine learning engineer.""",
         'skills': [
             ('Langages', 'Python, JavaScript, TypeScript, SQL, Java'),
-            ('IA &amp; machine learning', 'NumPy, Pandas, scikit-learn, LightGBM, TensorFlow, PyTorch, Jupyter'),
-            ('Back-end &amp; API', 'FastAPI, Flask, Node.js, Express, API REST, JWT'),
+            ('IA', 'Agents IA, LLM, RAG, prompt engineering'),
+            ('Machine learning', 'NumPy, Pandas, scikit-learn, LightGBM, gradient boosting, feature engineering, TensorFlow, PyTorch'),
+            ('Back-end &amp; API', 'FastAPI, Flask, Django, Node.js, Express, API REST, Swagger, JWT, POO'),
             ('Bases de données', BDD),
-            ('DevOps &amp; Outils', DEVOPS),
-            ('Front-end', 'Vue.js, Vite, Chart.js'),
+            ('DevOps &amp; Outils', DEVOPS + ', Jupyter'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite, Chart.js'),
         ],
         'projects': ['roundzero', 'thermal', 'netflix'],
     },
@@ -135,12 +137,12 @@ VARIANTS = [
         je comprends les applications que je teste, de l'API à l'interface. Je recherche un poste de QA engineer ou de test
         automation engineer.""",
         'skills': [
-            ('Tests &amp; qualité', 'pytest, tests unitaires et d\'intégration, GitHub Actions, intégration continue'),
+            ('Tests &amp; qualité', 'Selenium, Playwright, pytest, tests unitaires et d\'intégration, GitHub Actions, CI/CD'),
             ('Langages', 'Python, JavaScript, TypeScript, SQL, Java'),
-            ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST'),
+            ('Back-end &amp; API', 'Flask, FastAPI, Node.js, Express, API REST, Swagger, POO'),
             ('Bases de données', BDD),
             ('DevOps &amp; Outils', 'Git, GitHub, Docker, AWS, Render, Linux'),
-            ('Front-end', 'Vue.js, Vite'),
+            ('Front-end', 'Vue.js, Tailwind CSS, Vite'),
         ],
         'projects': ['thermal', 'roundzero', 'netflix'],
         'replace': [
