@@ -12,7 +12,8 @@ import fitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.expanduser('~'), 'Downloads', 'CV-Elias-Lallouet')
-EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+BROWSERS = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+            r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe']
 
 DEVOPS = 'Git, GitHub, GitHub Actions, Docker, AWS, Render, Linux, pytest'
 BDD = 'PostgreSQL, Supabase, MongoDB, SQLAlchemy'
@@ -20,7 +21,7 @@ BDD = 'PostgreSQL, Supabase, MongoDB, SQLAlchemy'
 VARIANTS = [
     {
         'file': 'Developpeur-Backend',
-        'title': 'Développeur Back-end · Python',
+        'title': 'Développeur Back-end',
         'profil': """Développeur back-end, diplômé d'un Bachelier en Informatique (Bac+3) avec mention.
         Je développe des API REST avec Flask et FastAPI, des bases de données PostgreSQL et des services testés avec
         pytest et livrés avec Docker. Sur RoundZero, l'API Flask sert un modèle de prédiction de combats de MMA entraîné
@@ -38,7 +39,7 @@ VARIANTS = [
     },
     {
         'file': 'Developpeur-Full-Stack',
-        'title': 'Développeur Full-Stack · Python · JavaScript',
+        'title': 'Développeur Full-Stack',
         'profil': """Développeur full-stack diplômé d'un Bachelier en Informatique (Bac+3) avec mention. Je travaille sur
         toute la chaîne : interfaces en JavaScript et Vue.js, API en Python (Flask, FastAPI) ou Node.js, bases PostgreSQL
         et MongoDB, déploiement avec Docker. J'ai conçu et mis en ligne RoundZero, une plateforme MMA avec comptes
@@ -56,7 +57,7 @@ VARIANTS = [
     },
     {
         'file': 'Software-Engineer',
-        'title': 'Software Engineer · Python',
+        'title': 'Software Engineer',
         'profil': """Software engineer diplômé d'un Bachelier en Informatique (Bac+3) avec mention. Je conçois des
         logiciels complets en Python, en soignant l'architecture, les tests automatisés et les performances. Sur RoundZero,
         j'ai construit un moteur de prédiction de combats de MMA, son API et la plateforme autour ; sur
@@ -92,7 +93,7 @@ VARIANTS = [
     },
     {
         'file': 'Data-Scientist',
-        'title': 'Data Scientist · Machine Learning · Python',
+        'title': 'Data Scientist · Machine Learning',
         'profil': """Diplômé d'un Bachelier en Informatique (Bac+3) avec mention, je travaille sur la donnée et les modèles
         prédictifs en Python. Sur RoundZero, j'ai collecté et nettoyé plus de 300 000 combats de MMA, construit un système
         de classement Elo et développé du gradient boosting en NumPy pour prédire le vainqueur, la méthode et le round,
@@ -109,7 +110,7 @@ VARIANTS = [
     },
     {
         'file': 'AI-Engineer',
-        'title': 'AI Engineer · Machine Learning · Python',
+        'title': 'AI Engineer · Machine Learning',
         'profil': """AI engineer junior, diplômé d'un Bachelier en Informatique (Bac+3) avec
         mention. Pendant mon stage chez Elavi, j'ai travaillé sur des agents IA conversationnels qui répondent aux clients.
         Sur RoundZero, j'ai développé un modèle de machine learning qui prédit le résultat des combats de MMA et je l'ai
@@ -168,7 +169,7 @@ def build(master, v):
     for a, b in v.get('replace', []):
         assert a in s, a
         s = s.replace(a, b)
-    s = s.replace('<title>CV — Elias Lallouet, Développeur Full-Stack · Python · Data &amp; IA</title>',
+    s = s.replace('<title>CV — Elias Lallouet, Développeur Full-Stack · Data &amp; IA</title>',
                   f'<title>CV — Elias Lallouet, {v["title"]}</title>')
     return s
 
@@ -176,22 +177,21 @@ def build(master, v):
 def main():
     os.makedirs(OUT, exist_ok=True)
     master = open(os.path.join(ROOT, 'cv.html'), encoding='utf-8').read()
-    for old in os.listdir(OUT):
-        if old.startswith('CV-Elias-Lallouet') and old.endswith('.pdf'):
-            os.remove(os.path.join(OUT, old))
     linkedin = master.replace('<b>Agent événementiel polyvalent</b> <span>· Mogador, Roubaix</span>',
                               '<b>Agent événementiel polyvalent</b> <span>· Lille</span>')
     assert linkedin != master
     jobs = ([{'file': None, 'html': master}, {'file': 'LinkedIn', 'html': linkedin}]
             + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS])
     tmp = os.path.join(ROOT, '_cv-variante.html')
-    profile = os.path.join(os.environ.get('TEMP', ROOT), 'cv-edge-profile')
+    profile = os.path.join(os.environ.get('TEMP', ROOT), 'cv-pdf-profile')
     ok = True
     for job in jobs:
         open(tmp, 'w', encoding='utf-8').write(job['html'])
         name = 'CV-Elias-Lallouet' + (f'-{job["file"]}' if job['file'] else '')
         pdf = os.path.join(OUT, name + '.pdf')
-        subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+        if os.path.exists(pdf):
+            os.remove(pdf)
+        subprocess.run([next(b for b in BROWSERS if os.path.exists(b)), '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                         '--virtual-time-budget=8000', f'--user-data-dir={profile}',
                         f'--print-to-pdf={pdf}', 'file:///' + tmp.replace('\\', '/')],
                        capture_output=True)
