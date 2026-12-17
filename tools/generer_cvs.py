@@ -1,10 +1,10 @@
 """Génère les CV (général + une version par famille de postes) à partir de cv.html.
 
 Usage : py tools/generer_cvs.py
-Sortie : C:/Users/elias/Downloads/CV-Elias-Lallouet/CV-Elias-Lallouet-<poste>-V1.pdf
-Les anciens PDF du dossier sont supprimés une fois les nouveaux générés.
+Sortie : C:/Users/elias/Downloads/CV-Elias-Lallouet/CV-Elias-Lallouet-<poste>-.pdf
+Seuls les PDF produits par ce script sont remplacés, les autres fichiers du dossier ne sont pas touchés.
+La version LinkedIn est sans numéro de téléphone.
 """
-import glob
 import os
 import re
 import shutil
@@ -16,19 +16,18 @@ import fitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.expanduser('~'), 'Downloads', 'CV-Elias-Lallouet')
-VERSION = 'V1'
 BROWSERS = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
             r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe']
 
 # Toutes les compétences, dans toutes les versions : seul l'ordre des lignes change
 ROWS = {
-    'lang': ('Langages', 'Python, JavaScript, TypeScript, SQL, HTML/CSS, Java'),
-    'web': ('Back &amp; Front', 'Flask, FastAPI, Django, Node.js, Express, API REST, Swagger, JWT, POO, Vue.js, Tailwind CSS, Vite'),
+    'lang': ('Langages', 'Python, JavaScript, TypeScript, SQL, HTML/CSS, Java, POO'),
+    'web': ('Back &amp; Front', 'Flask, FastAPI, Django, Node.js, Express, API REST, Swagger, JWT, Vue.js, Tailwind CSS, Vite'),
     'data': ('Data &amp; ML', 'NumPy, Pandas, SciPy, scikit-learn, LightGBM, gradient boosting, feature engineering, Power BI'),
     'ia': ('IA', 'TensorFlow, PyTorch, Agents IA, LLM, RAG, prompt engineering, LangChain, LlamaIndex'),
     'db': ('Bases de données', 'PostgreSQL, MySQL, SQL Server, MongoDB, NoSQL, Supabase, SQLAlchemy'),
     'ops': ('DevOps &amp; Outils', 'Git, GitHub Actions, CI/CD, Docker, AWS, GCP, Azure, Render, Linux, pytest, Selenium, Playwright, '
-                                 'Kafka, Airflow, Chart.js, Matplotlib, Jupyter'),
+                                 'Kafka, Airflow, Chart.js, Matplotlib, Jupyter, méthodes agiles'),
 }
 
 VARIANTS = [
@@ -134,6 +133,8 @@ def main():
     linkedin = master.replace('<b>Agent événementiel polyvalent</b> <span>· Mogador, Roubaix</span>',
                               '<b>Agent événementiel polyvalent</b> <span>· Lille</span>')
     assert linkedin != master
+    linkedin, n = re.subn(r'\s*<a href="tel:[^"]*">[^<]*</a> ·', '', linkedin)
+    assert n == 1
     jobs = ([{'file': None, 'html': master}, {'file': 'LinkedIn', 'html': linkedin}]
             + [{'file': v['file'], 'html': build(master, v)} for v in VARIANTS])
     work = tempfile.mkdtemp(prefix='cv-')
@@ -143,7 +144,7 @@ def main():
     made = []
     for job in jobs:
         open(tmp, 'w', encoding='utf-8').write(job['html'])
-        name = 'CV-Elias-Lallouet' + (f'-{job["file"]}' if job['file'] else '') + f'-{VERSION}'
+        name = 'CV-Elias-Lallouet' + (f'-{job["file"]}' if job['file'] else '') + '-'
         pdf = os.path.join(work, name + '.pdf')
         subprocess.run([next(b for b in BROWSERS if os.path.exists(b)), '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                         '--virtual-time-budget=8000', f'--user-data-dir={profile}',
@@ -157,14 +158,9 @@ def main():
     os.remove(tmp)
     if ok:
         os.makedirs(OUT, exist_ok=True)
-        for old in glob.glob(os.path.join(OUT, '*.pdf')):
-            try:
-                os.remove(old)
-            except PermissionError:
-                print('Fichier ouvert dans un autre programme, à supprimer toi-même :', old)
         for pdf in made:
-            shutil.move(pdf, os.path.join(OUT, os.path.basename(pdf)))
-        shutil.copy(os.path.join(OUT, f'CV-Elias-Lallouet-{VERSION}.pdf'), os.path.join(ROOT, 'assets', 'cv-elias-lallouet.pdf'))
+            shutil.copyfile(pdf, os.path.join(OUT, os.path.basename(pdf)))
+        shutil.copy(os.path.join(OUT, 'CV-Elias-Lallouet-.pdf'), os.path.join(ROOT, 'assets', 'cv-elias-lallouet.pdf'))
         print('PDF écrits dans', OUT)
     sys.exit(0 if ok else 1)
 
