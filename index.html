@@ -237,6 +237,39 @@
       </div>
     </article>
 
+    <article class="project-card featured" id="control-room">
+      <div class="project-head">
+        <h3>RZ Control Room <span class="project-badge">Agents IA</span></h3>
+      </div>
+      <p class="desc">
+        <strong style="color:var(--text)">Des agents IA surveillent les données de RoundZero, et un saboteur les attaque pour les noter.</strong>
+        Il glisse des erreurs et des messages piégés dans une copie de la base, puis on compte : réparations,
+        fausses alertes, coût. Une personne valide chaque correction.
+      </p>
+      <p class="desc">
+        Ce que la mesure a montré : deux agents autonomes ont suivi un ordre caché dans un message de visiteur.
+        J'ai donc isolé l'IA qui lit, et confié la vérification à du code. Sur dix parties jamais vues, ce lecteur
+        répare 190 sabotages sur 200, contre 140 pour des règles sans IA, avec un modèle gratuit qui tourne sur mon PC.
+        Cinq modèles comparés sur les mêmes messages : aucun n'a suivi d'ordre caché.
+      </p>
+      <div class="metric-row">
+        <div class="metric"><b>190 / 200</b>sabotages réparés</div>
+        <div class="metric"><b>0</b>fausse alerte</div>
+        <div class="metric"><b>0 $</b>modèle local</div>
+        <div class="metric"><b>67</b>tests automatisés</div>
+      </div>
+      <div class="project-links">
+        <a href="https://kalmossa.github.io/RZ-Control-Room/" target="_blank" rel="noopener">▶ Démo : faites mieux que les agents</a>
+        <a href="https://kalmossa.github.io/RZ-Control-Room/en/" target="_blank" rel="noopener">Demo in English ↗</a>
+        <a href="https://github.com/kalmossa/RZ-Control-Room" target="_blank" rel="noopener">Code source ↗</a>
+      </div>
+      <div class="project-links" style="margin-top:10px;">
+        <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">MCP</span>
+        <span class="tag">LiteLLM</span><span class="tag">Ollama</span><span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Kafka</span><span class="tag">SvelteKit</span>
+      </div>
+    </article>
+
     <article class="project-card featured" id="thermal-fem">
       <div class="project-head">
         <h3>thermal-fem-visualizer <span class="project-badge">Projet perso &amp; formation</span></h3>
